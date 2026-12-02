@@ -287,10 +287,13 @@ def _root_readme_dataset_entries() -> dict[str, tuple[str, str]]:
 def _root_readme_public_hub_repos() -> dict[str, str]:
     repos = {}
     for _, (dataset_path, body) in _root_readme_dataset_entries().items():
-        urls = re.findall(r"https://huggingface\.co/datasets/([^)\s]+)", body)
+        urls = re.findall(
+            r"\[!\[HF Hub\]\([^)]*\)\]\(https://huggingface\.co/datasets/([^)\s]+)\)",
+            body,
+        )
         if urls:
             dataset_name = Path(dataset_path).name
-            repos[dataset_name] = urls[-1]
+            repos[dataset_name] = urls[0]
     return repos
 
 
