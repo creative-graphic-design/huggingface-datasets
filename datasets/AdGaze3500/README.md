@@ -12,6 +12,56 @@ source_datasets:
   - jpye00/AdGaze-3500
 task_categories:
   - image-feature-extraction
+dataset_info:
+  features:
+  - name: id
+    dtype: int32
+  - name: image
+    dtype: image
+  - name: ad_location
+    dtype:
+      class_label:
+        names:
+          '0': left
+          '1': right
+          '2': full
+  - name: ad_size
+    dtype: float64
+  - name: brand
+    dtype: string
+  - name: product_category
+    dtype: string
+  - name: brand_size
+    dtype: float64
+  - name: text_size
+    dtype: float64
+  - name: pictorial_size
+    dtype: float64
+  - name: male_percent
+    dtype: int32
+  - name: female_percent
+    dtype: int32
+  - name: num_respondents
+    dtype: int32
+  - name: ad_gaze
+    dtype: float64
+  - name: brand_gaze
+    dtype: float64
+  - name: text_gaze
+    dtype: float64
+  - name: pictorial_gaze
+    dtype: float64
+  splits:
+  - name: train
+    num_bytes: 5106695717.646
+    num_examples: 3531
+  download_size: 4958792384
+  dataset_size: 5106695717.646
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: data/train-*
 ---
 
 # Dataset Card for AdGaze-3500
@@ -26,7 +76,19 @@ AdGaze-3500 contains 3,531 magazine advertisement images with ad placement, size
 
 ### Data Instances
 
-The dataset has not been published to the Hub. Rebuild it from the pinned upstream files with this repository loader:
+Load the published dataset from the Hub:
+
+```python
+import datasets as ds
+
+dataset = ds.load_dataset("creative-graphic-design/AdGaze-3500")
+```
+
+The single `train` split contains all 3,531 rows. Each row represents one advertisement image with placement, size, brand, product category, respondent demographics, and gaze-time annotations.
+
+### Rebuild from the original source
+
+Rebuild from the pinned upstream files with this repository loader:
 
 ```python
 import datasets as ds
@@ -38,6 +100,8 @@ dataset = ds.load_dataset(
 ```
 
 The loader produces one `train` split with 3,531 rows.
+
+A first build downloads the 3,531 images one by one through the Hub API. The Hub API quota is 1,000 requests per 5 minutes, so a build can stop with HTTP 429; rerunning resumes from files already in the datasets cache. Pre-downloading the upstream repo with `hf download jpye00/AdGaze-3500 --repo-type dataset --revision 2b502d7cca8e8c0a747526b8727f53bf812e8735` fills the cache in one step before loading.
 
 ## Dataset Structure
 
@@ -69,8 +133,6 @@ The released data provides one `train` split with all 3,531 rows. The paper's ra
 ## Dataset Creation
 
 The source is the upstream [jpye00/AdGaze-3500 dataset](https://huggingface.co/datasets/jpye00/AdGaze-3500). This loader joins each image to its feature and gaze arrays by image number. The values `-` in text and pictorial gaze data become null. The paper's Table 1 gaze-time means are reproduced when those nulls are treated as 0.
-
-A first build downloads the 3,531 images one by one through the Hub API. The Hub API quota is 1,000 requests per 5 minutes, so a build can stop with HTTP 429; rerunning resumes from files already in the datasets cache. Pre-downloading the upstream repo with `hf download jpye00/AdGaze-3500 --repo-type dataset --revision 2b502d7cca8e8c0a747526b8727f53bf812e8735` fills the cache in one step before loading.
 
 ## Considerations for Using the Data
 
