@@ -10,6 +10,11 @@ A collection of Hugging Face dataset loaders and dataset cards for graphic desig
 
 ## Datasets
 
+- **[AdGaze3500](datasets/AdGaze3500/)**
+  - [![Paper](https://img.shields.io/badge/Paper-CVPRW%2726-blue?logo=doi&logoColor=white)](https://openaccess.thecvf.com/content/CVPR2026W/DataMFM/html/Ye_AdGaze-3500_Evaluating_Large_Multimodal_Models_Ability_to_Predict_Human_Attention_CVPRW_2026_paper.html) [![Original](https://img.shields.io/badge/Original-HF%20Hub-0F766E?logo=huggingface&logoColor=white)](https://huggingface.co/datasets/jpye00/AdGaze-3500)
+  - Magazine advertisement images with gaze times, ad placements, sizes, brand and product metadata, and respondent demographics.
+    - ➡️ Input: Magazine advertisement image and source annotations.
+    - ⬅️ Output: Ad placement, content sizes, respondent demographics, and gaze times.
 - **[AesEvalBench](datasets/AesEvalBench/)**
   - [![arXiv](https://img.shields.io/badge/arXiv-2603.01083-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2603.01083) [![Paper](https://img.shields.io/badge/Paper-ICLR%2726-blue?logo=doi&logoColor=white)](https://openreview.net/forum?id=QGv6QwDA4z) [![Original](https://img.shields.io/badge/Original-GitHub-0F766E?logo=github&logoColor=white)](https://github.com/arctanxarc/AesEval-Bench) [![HF Hub](https://img.shields.io/badge/HF%20Hub-AesEvalBench-yellow?logo=huggingface&logoColor=white)](https://huggingface.co/datasets/creative-graphic-design/AesEvalBench)
   - Graphic design samples with aesthetic ratings and vision-language model judgments.

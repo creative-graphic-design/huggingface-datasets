@@ -1,0 +1,10 @@
+[project]
+name = "adgaze3500"
+version = "0.1.0"
+description = "Hugging Face dataset loader for AdGaze-3500."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "datasets[vision]>=2.0.0,<4.0.0",
+    "numpy>=1.24.0",
+]
