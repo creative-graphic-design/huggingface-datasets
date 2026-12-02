@@ -88,6 +88,8 @@ The upstream Hub card declares Apache-2.0. This declaration comes from the upstr
 
 ### Citation Information
 
+The upstream Hub card cites the main CVPR 2026 proceedings, while CVF Open Access lists this paper under the CVPR 2026 Workshops (DataMFM), so this card uses the CVF BibTeX.
+
 ```bibtex
 @InProceedings{Ye_2026_CVPR,
     author    = {Ye, Jianping and Wedel, Michel},
